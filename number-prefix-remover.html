@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23065f46'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23a3e635' font-family='monospace' font-weight='bold'%3E%23%3C/text%3E%3C/svg%3E">
+<title>Number Prefix Remover — Remove Prefix From Numbers | Phone Number List Manager</title>
+<meta name="description" content="Free number prefix remover and phone number list manager. Paste a list, remove prefixes like +92, 0092 or 0, copy numbers one by one, reset, copy all, save lists and download TXT/CSV. 100% private — numbers never leave your browser.">
+<meta name="keywords" content="number prefix remover, remove prefix from numbers, phone number list manager, remove +92, bulk number cleaner, copy numbers one by one">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Number Prefix Remover — Phone Number List Manager">
+<meta property="og:description" content="Paste numbers, remove any prefix, copy one by one (copied number auto-removes), reset anytime, copy all, save lists, download TXT/CSV. Free & private.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Number Prefix Remover">
+<meta name="twitter:description" content="Remove prefixes from a whole list of numbers, copy one by one, reset, save and download. Free, private, no sign-up.">
+<style>
+:root{
+  --bg:#071512; --bg2:#0b201b; --card:#0e2a23; --card2:#12352c; --line:#1e4a3e;
+  --ink:#ecfdf5; --mut:#9fd8c4; --dim:#6fae99;
+  --acc:#a3e635; --acc-ink:#1a2e05; --teal:#2dd4bf; --amber:#fbbf24; --rose:#fb7185; --sky:#38bdf8;
+  --row:#0a241e; --input:#06110e; --shadow:0 18px 40px rgba(0,0,0,.45);
+  --r:18px;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#eef7f2; --bg2:#e2f1e9; --card:#ffffff; --card2:#f2faf6; --line:#c9e4d8;
+    --ink:#0b2a21; --mut:#33685a; --dim:#5d8a7c;
+    --acc:#65a30d; --acc-ink:#ffffff; --teal:#0d9488; --amber:#d97706; --rose:#e11d48; --sky:#0284c7;
+    --row:#f6fbf8; --input:#ffffff; --shadow:0 14px 34px rgba(6,60,45,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;background:
+  radial-gradient(900px 420px at 85% -120px, rgba(45,212,191,.22), transparent 60%),
+  radial-gradient(700px 380px at -10% 240px, rgba(163,230,53,.14), transparent 60%),
+  linear-gradient(180deg,var(--bg2),var(--bg) 340px);
+  color:var(--ink);line-height:1.5;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* header */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 4px}
+.logo{width:54px;height:54px;border-radius:16px;background:linear-gradient(140deg,#065f46,#0d9488);display:grid;place-items:center;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:30px;font-weight:800;color:#d9f99d;box-shadow:var(--shadow);flex:none}
+h1{font-size:clamp(24px,5vw,36px);margin:0;line-height:1.15;letter-spacing:-.02em}
+h1 .hl{color:var(--acc)}
+.tag{margin:2px 0 0;color:var(--mut);font-size:15px}
+.badge{margin-left:auto;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--mut);font-weight:600}
+.badge b{color:var(--teal)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;text-align:center}
+.stat .n{font-size:28px;font-weight:800;font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.1}
+.stat .l{font-size:12.5px;color:var(--mut);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.stat.rem .n{color:var(--acc)} .stat.cop .n{color:var(--sky)}
+.progress{height:12px;background:var(--card);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:18px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--acc));border-radius:999px;transition:width .35s ease}
+
+/* cards & forms */
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:880px){.grid{grid-template-columns:1.15fr .85fr;align-items:start}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 4px;font-size:19px}
+.card .sub{margin:0 0 12px;color:var(--mut);font-size:14px}
+label.fl{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+label.fl:first-of-type{margin-top:0}
+.hint{font-weight:400;color:var(--dim);font-size:12.5px}
+textarea,input[type=text],input[type=search]{width:100%;background:var(--input);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;resize:vertical;min-height:150px}
+textarea:focus,input:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(45,212,191,.25)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{min-height:38px;padding:6px 14px;border-radius:999px;border:1.5px dashed var(--line);background:transparent;color:var(--mut);font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:14px}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+.chip.on{background:var(--acc);color:var(--acc-ink);border-style:solid;border-color:var(--acc)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:6px}
+@media(max-width:520px){.checks{grid-template-columns:1fr}}
+.checks label{display:flex;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--row);font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+.checks input{width:20px;height:20px;accent-color:#65a30d;flex:none}
+details{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:4px 14px 12px;background:var(--row)}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:40px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{border:none;border-radius:13px;padding:12px 20px;font-weight:800;font-size:15.5px;display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:48px;transition:transform .12s ease,filter .12s ease}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,var(--acc),#4ade80);color:var(--acc-ink);flex:1 1 200px;font-size:17px;box-shadow:0 10px 24px rgba(101,163,13,.35)}
+.btn.teal{background:var(--teal);color:#04241f}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.amber{background:var(--amber);color:#2b1a00}
+.btn.rose{background:transparent;border:1.5px solid var(--rose);color:var(--rose)}
+.btn.sm{min-height:42px;padding:8px 14px;font-size:14px;border-radius:11px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.count-note{font-size:13px;color:var(--dim);margin-top:8px}
+
+/* list */
+.listhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.listhead h2{margin:0;font-size:21px}
+.pill{background:var(--acc);color:var(--acc-ink);font-weight:800;border-radius:999px;padding:2px 12px;font-size:14px;font-family:ui-monospace,Menlo,monospace}
+.pill.blue{background:var(--sky);color:#03293d}
+.listhead .sp{flex:1}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.toolbar input[type=search]{flex:1 1 180px;width:auto;min-height:44px;padding:9px 14px}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:7px;background:var(--row);border:1px solid var(--line);border-radius:14px;padding:8px 10px 8px 14px;animation:pop .22s ease}
+@keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.row{animation:none}.progress i{transition:none}html{scroll-behavior:auto}}
+.row .idx{color:var(--dim);font-size:12.5px;font-family:ui-monospace,Menlo,monospace;min-width:22px}
+.row .num{flex:1;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;font-weight:700;letter-spacing:0;word-break:break-all;min-width:0}
+.row.done .num{color:var(--dim);text-decoration:line-through}
+.copybtn{background:linear-gradient(135deg,var(--acc),#4ade80);color:var(--acc-ink);border:none;border-radius:11px;font-weight:800;padding:10px 13px;min-height:46px;font-size:15px;flex:none}
+.copybtn:active{transform:scale(.95)}
+.iconbtn{background:transparent;border:1.5px solid var(--line);border-radius:11px;width:41px;height:44px;flex:none;font-size:17px;display:grid;place-items:center;padding:0}
+.iconbtn:hover{border-color:var(--teal)}
+.iconbtn.del:hover{border-color:var(--rose);color:var(--rose)}
+.row input.edit{flex:1;min-width:0;padding:9px 12px;font-family:ui-monospace,Menlo,monospace;font-weight:700}
+.empty{border:2px dashed var(--line);border-radius:var(--r);padding:34px 18px;text-align:center;color:var(--mut)}
+.empty .big{font-size:40px;display:block;margin-bottom:6px}
+.empty b{color:var(--ink);font-size:17px}
+.morebtn{width:100%;margin-top:10px}
+[hidden]{display:none!important}
+.stickybar{display:flex;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin-top:14px;box-shadow:var(--shadow);z-index:5}
+.stickybar .btn{flex:1 1 auto}
+
+/* saved */
+.savedrow{display:flex;align-items:center;gap:10px;background:var(--row);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;flex-wrap:wrap}
+.savedrow .nm{font-weight:800;flex:1;min-width:120px}
+.savedrow .meta{color:var(--dim);font-size:12.5px;display:block;font-weight:400}
+
+/* sections */
+section.info{margin-top:34px}
+section.info h2{font-size:24px;margin:0 0 10px}
+section.info p,section.info li{color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.step .no{width:36px;height:36px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-weight:800;display:grid;place-items:center;margin-bottom:8px}
+.step b{display:block;margin-bottom:4px}
+.step p{margin:0;font-size:14px}
+.faq details{background:var(--card);margin-top:10px}
+.faq p{margin:0 0 8px;font-size:15px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 22px}
+footer a{color:var(--teal);text-decoration:none;font-weight:600;padding:6px 0;display:inline-block}
+#toast{position:fixed;left:50%;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);background:#052e22;color:#d1fae5;border:1px solid #2dd4bf;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:.25s ease;z-index:50;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.kbd{background:var(--row);border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 7px;font-family:ui-monospace,monospace;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="logo" aria-hidden="true">#</div>
+  <div>
+    <h1>Number <span class="hl">Prefix Remover</span></h1>
+    <p class="tag">Numbers paste karo, prefix hatao, ek ek karke copy karo — copy hote hi number list se gayab! 📋</p>
+  </div>
+  <div class="badge">🔒 <b>100% Private</b> · Numbers browser se bahar nahi jate</div>
+</header>
+
+<div class="stats" aria-label="List statistics">
+  <div class="stat"><div class="n" id="stTotal">0</div><div class="l">Total Numbers</div></div>
+  <div class="stat rem"><div class="n" id="stRem">0</div><div class="l">Remaining · Baaki</div></div>
+  <div class="stat cop"><div class="n" id="stCop">0</div><div class="l">Copied · Ho Gaye</div></div>
+</div>
+<div class="progress" role="progressbar" aria-label="Copy progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progWrap"><i id="progBar"></i></div>
+
+<div class="grid">
+  <!-- INPUT -->
+  <div class="card">
+    <h2>1️⃣ Numbers ki list paste karo</h2>
+    <p class="sub">Ek line mein ek number — ya comma / space se alag kiye hue bhi chalenge. File bhi import kar sakte ho.</p>
+    <label class="fl" for="pasteBox">Numbers yahan paste karo</label>
+    <textarea id="pasteBox" placeholder="+923001234567&#10;00923211234567&#10;03331234567&#10;+92 345 1234567" spellcheck="false"></textarea>
+    <div class="count-note" id="pasteCount">0 numbers detect hue</div>
+    <div class="btnrow">
+      <button class="btn ghost sm" id="sampleBtn" type="button">🧪 Sample numbers try karo</button>
+      <button class="btn ghost sm" id="importBtn" type="button">📁 TXT / CSV import</button>
+      <input type="file" id="fileInput" accept=".txt,.csv,text/plain,text/csv" hidden>
+      <button class="btn ghost sm" id="clearPasteBtn" type="button">🧹 Box clear</button>
+    </div>
+
+    <label class="fl" for="prefixBox">2️⃣ Konsa prefix remove karna hai? <span class="hint">(ek se zyada hon to comma lagao)</span></label>
+    <input type="text" id="prefixBox" class="mono" placeholder="Misal: +92, 0092, 0" spellcheck="false" autocomplete="off">
+    <div class="chips" id="prefixChips" aria-label="Common prefixes"></div>
+
+    <details>
+      <summary>⚙️ Aur options — suffix, naya prefix, safai (cleaning)</summary>
+      <div class="two">
+        <div>
+          <label class="fl" for="suffixBox">Suffix remove karo <span class="hint">(aakhir se)</span></label>
+          <input type="text" id="suffixBox" class="mono" placeholder="Misal: # ya -ext" spellcheck="false" autocomplete="off">
+        </div>
+        <div>
+          <label class="fl" for="addPrefixBox">Naya prefix lagao <span class="hint">(shuru mein add)</span></label>
+          <input type="text" id="addPrefixBox" class="mono" placeholder="Misal: 92 ya +92" spellcheck="false" autocomplete="off">
+        </div>
+      </div>
+      <label class="fl">Safai (cleaning) options</label>
+      <div class="checks">
+        <label><input type="checkbox" id="optSpaces" checked> Spaces, dashes, brackets hatao</label>
+        <label><input type="checkbox" id="optPlus"> “+” sign hatao</label>
+        <label><input type="checkbox" id="optDigits"> Sirf digits rakho (letters hatao)</label>
+        <label><input type="checkbox" id="optDedupe" checked> Duplicate numbers hatao</label>
+      </div>
+    </details>
+
+    <div class="btnrow">
+      <button class="btn primary" id="processBtn" type="button">⚡ Process Karo — Prefix Hatao</button>
+    </div>
+    <p class="count-note">Shortcut: <span class="kbd">Ctrl</span> + <span class="kbd">Enter</span> dabane se bhi process ho jayega. Dobara process karne se purani list replace ho jayegi.</p>
+  </div>
+
+  <!-- SAVE -->
+  <div class="card">
+    <h2>💾 Lists save karo</h2>
+    <p class="sub">Apni lists naam de kar save karo — baad mein kabhi bhi wapas load kar lo. Sab kuch sirf isi browser mein save hota hai, kahin upload nahi hota.</p>
+    <label class="fl" for="saveName">List ka naam</label>
+    <input type="text" id="saveName" placeholder="Misal: Customers — January" maxlength="60">
+    <div class="btnrow">
+      <button class="btn teal" id="saveBtn" type="button">💾 Current list save karo</button>
+    </div>
+    <div id="savedList"></div>
+    <details>
+      <summary>🗑️ Data clear karna hai?</summary>
+      <p style="color:var(--mut);font-size:14px">Ye button current list aur tamam saved lists is browser se hamesha ke liye delete kar dega.</p>
+      <button class="btn rose sm" id="wipeBtn" type="button">Sab data delete karo</button>
+    </details>
+  </div>
+</div>
+
+<!-- AD SLOT 1: paste your ad code here (below the tool, above the results list) -->
+
+<!-- REMAINING -->
+<div class="listhead">
+  <h2>📋 Remaining Numbers</h2><span class="pill" id="remPill">0</span>
+  <span class="sp"></span>
+  <span class="hint">Copy dabate hi number yahan se hat kar “Copied” mein chala jayega</span>
+</div>
+<div class="toolbar">
+  <input type="search" id="searchBox" placeholder="🔍 Remaining mein search karo…" aria-label="Search remaining numbers">
+  <button class="btn ghost sm" id="sortBtn" type="button">↕️ Sort A–Z</button>
+  <button class="btn ghost sm" id="reverseBtn" type="button">🔃 Reverse</button>
+  <button class="btn ghost sm" id="shuffleBtn" type="button">🔀 Shuffle</button>
+  <button class="btn ghost sm" id="dedupeBtn" type="button">👯 Duplicates hatao</button>
+</div>
+<div class="rows" id="remRows"></div>
+<button class="btn ghost morebtn" id="moreBtn" type="button" hidden>Aur numbers dikhao</button>
+<div class="stickybar" id="actionBar">
+  <button class="btn primary" id="copyAllBtn" type="button" style="flex:2 1 170px">📋 Copy All (saare ek saath)</button>
+  <button class="btn amber" id="resetBtn" type="button">↩️ Reset — sab wapas lao</button>
+  <button class="btn ghost" id="undoBtn" type="button">↶ Undo last copy</button>
+</div>
+<label style="display:flex;gap:10px;align-items:center;margin-top:10px;font-size:14px;font-weight:600;cursor:pointer;min-height:44px">
+  <input type="checkbox" id="copyAllMove" style="width:20px;height:20px;accent-color:#65a30d">
+  Copy All ke baad saare numbers “Copied” mein bhej do
+</label>
+<div class="btnrow">
+  <button class="btn ghost sm" id="dlRemTxt" type="button">⬇️ Remaining TXT</button>
+  <button class="btn ghost sm" id="dlRemCsv" type="button">⬇️ Remaining CSV</button>
+  <button class="btn rose sm" id="clearAllBtn" type="button">🗑️ Poori list clear</button>
+</div>
+
+<!-- COPIED -->
+<div class="listhead">
+  <h2>✅ Copied Numbers</h2><span class="pill blue" id="copPill">0</span>
+  <span class="sp"></span>
+  <span class="hint">Galti se copy ho gaya? ↩️ se wapas bhej do</span>
+</div>
+<div class="rows" id="copRows"></div>
+<button class="btn ghost morebtn" id="moreCopBtn" type="button" hidden>Aur copied numbers dikhao</button>
+<div class="btnrow">
+  <button class="btn teal sm" id="copyCopiedBtn" type="button">📋 Copied list copy karo</button>
+  <button class="btn ghost sm" id="dlCopTxt" type="button">⬇️ Copied TXT</button>
+  <button class="btn ghost sm" id="dlCopCsv" type="button">⬇️ Copied CSV</button>
+</div>
+
+<!-- AD SLOT 2: paste your ad code here (below the results, above How-to) -->
+
+<section class="info" id="how">
+  <h2>Kaise use karein? (How to use)</h2>
+  <div class="steps">
+    <div class="step"><div class="no">1</div><b>List paste karo</b><p>Numbers ki list box mein paste karo — ek line mein ek, ya comma/space se alag. TXT/CSV file bhi import ho sakti hai.</p></div>
+    <div class="step"><div class="no">2</div><b>Prefix likho</b><p>Jo prefix hatana hai wo likho, misal <span class="mono">+92</span>. Ek se zyada hon to comma lagao: <span class="mono">+92, 0092, 0</span>. Neeche diye chips bhi tap kar sakte ho.</p></div>
+    <div class="step"><div class="no">3</div><b>Process karo</b><p>“Process Karo” dabao — har number ke shuru se prefix hat jayega aur saaf list neeche aa jayegi.</p></div>
+    <div class="step"><div class="no">4</div><b>Ek ek copy karo</b><p>Har number ke saamne Copy button hai. Copy karte hi wo number Remaining se hat kar Copied mein chala jayega, taaki pata chale konsa ho gaya, konsa baaki hai.</p></div>
+    <div class="step"><div class="no">5</div><b>Reset ya Copy All</b><p>“Reset” se saare numbers dobara Remaining mein wapas aa jate hain. “Copy All” se saare baaki numbers ek hi baar mein copy ho jate hain.</p></div>
+    <div class="step"><div class="no">6</div><b>Save &amp; download</b><p>List ko naam de kar save karo, ya TXT/CSV file download kar lo. Page refresh ho jaye to bhi tumhari list wapas aa jayegi.</p></div>
+  </div>
+</section>
+
+<section class="info faq" id="faq">
+  <h2>Aksar pooche jaane wale sawal (FAQ)</h2>
+  <details><summary>Kya main ek saath kai prefixes remove kar sakta hoon?</summary><p>Ji haan. Prefix wale box mein comma laga kar likho, misal <span class="mono">+92, 0092, 0</span> — tool har number par teeno check karega aur jo bhi shuru mein milega hata dega. Agar ek number par do prefixes lage hon (jaise <span class="mono">+920300…</span>) to dono ek ke baad ek hat jayenge.</p></details>
+  <details><summary>Copy karne par number kyun gayab ho jata hai?</summary><p>Ye is tool ki khaas baat hai: copy karte hi number Remaining list se hat kar Copied list mein chala jata hai, taaki tumhe hamesha pata ho konsa number ho gaya aur konsa baaki hai. Galti ho jaye to Undo dabao, ya Copied list se ↩️ daba kar number wapas bhej do. “Reset” se saare numbers ek saath wapas aa jate hain.</p></details>
+  <details><summary>Kya mere numbers kahin upload hote hain?</summary><p>Nahi, bilkul nahi. Ye tool poora tumhare browser mein chalta hai. Numbers na kisi server par jate hain, na koi account chahiye. Saved lists bhi sirf isi browser ki local storage mein rehti hain — “Sab data delete karo” button se kabhi bhi mita sakte ho.</p></details>
+  <details><summary>Kitne numbers ek saath process ho sakte hain?</summary><p>Hazaaron numbers bhi aaram se chal jate hain. Lambi list mein tool pehle 200 numbers dikhata hai aur “Aur numbers dikhao” se baaki aate hain, taaki page slow na ho. Search se koi bhi number foran dhoond sakte ho.</p></details>
+  <details><summary>Prefix hatane ke baad naya prefix lagana ho to?</summary><p>“Aur options” kholo aur “Naya prefix lagao” mein likh do — misal purana <span class="mono">0</span> hata kar <span class="mono">+92</span> laga sakte ho. Wahi se suffix (aakhir wala hissa) bhi remove hota hai, aur spaces/dashes saaf karne ke options bhi wahi hain.</p></details>
+  <details><summary>List save karne ke baad kahan milti hai?</summary><p>“Lists save karo” wale hisse mein tumhari tamam saved lists naam, numbers ki tadaad aur tareekh ke saath dikhti hain. “Load” dabane se wo list wapas aa jati hai — Remaining aur Copied dono hisse samait. Dhyaan rahe: lists isi browser/device mein save hoti hain, doosre phone par nahi milengi.</p></details>
+</section>
+
+<section class="info" id="about">
+  <h2>About</h2>
+  <p>Number Prefix Remover ek free phone number list manager hai un logon ke liye jo roz lambi number lists ke saath kaam karte hain — shop owners, delivery teams, call centers, teachers aur students. Country code ya trunk prefix (+92, 0092, 0, +91, +1…) ek click mein poori list se hatao, phir numbers ek ek karke copy karo bina is uljhan ke ke konsa ho gaya aur konsa reh gaya. Duplicate safai, sort, shuffle, search, TXT/CSV import-export aur named saved lists — sab kuch ek hi page par, bina sign-up, bina upload.</p>
+</section>
+
+<section class="info" id="privacy">
+  <h2>Privacy</h2>
+  <p>Tumhare numbers sirf tumhare browser mein process hote hain. Ye page koi number kisi server par nahi bhejta. Current list aur saved lists browser ki local storage mein rehti hain taaki refresh ke baad bhi kaam jaari rahe; “Sab data delete karo” button se ye sab kabhi bhi mitaya ja sakta hai. Agar tum browser ka data clear karo ya doosra device use karo to saved lists wahan nahi milengi — zaroori lists ki TXT/CSV file download karke rakh lo.</p>
+</section>
+
+<section class="info" id="contact">
+  <h2>Contact</h2>
+  <p>Koi feature chahiye ya koi masla aa raha hai? Is website ke owner se usi jagah rabta karo jahan se tumhe ye tool mila hai — apna masla aur number ki ek misal (asal number nahi, dummy misal) likh kar bhejo taaki masla jaldi samajh aaye aur hal ho sake.</p>
+</section>
+
+<footer>
+  <span><b>Number Prefix Remover</b> — free, private, no sign-up.</span>
+  <a href="#how">How to use</a><a href="#faq">FAQ</a><a href="#about">About</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a>
+</footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var PAGE=200;
+var remaining=[], copied=[], history=[], seq=0, uid=0;
+var showRem=PAGE, showCop=PAGE;
+var LS_SESSION="npr_session_v1", LS_LISTS="npr_lists_v1";
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
+function copyText(text){
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");
+    ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
+    ta.select();ta.setSelectionRange(0,text.length);
+    var ok=false;try{ok=document.execCommand("copy")}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text).then(function(){return true},function(){return fallback()});
+  }
+  return Promise.resolve(fallback());
+}
+function download(name,content,type){
+  var blob=new Blob([content],{type:type||"text/plain;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400);
+}
+function toCSV(items){
+  return "number\n"+items.map(function(it){return '"'+String(it.val).replace(/"/g,'""')+'"'}).join("\n")+"\n";
+}
+
+/* ---------- parsing & transforming ---------- */
+function parseRaw(text){
+  var out=[];
+  String(text||"").split(/\r?\n/).forEach(function(line){
+    line.split(/[,;|\t]/).forEach(function(part){
+      part=part.trim().replace(/^"|"$/g,"").trim();
+      if(!part)return;
+      if(/\s/.test(part)){
+        var toks=part.split(/\s+/).filter(Boolean);
+        var allFull=toks.length>1&&toks.every(function(t){return t.replace(/\D/g,"").length>=7});
+        if(allFull){toks.forEach(function(t){out.push(t)});return}
+      }
+      out.push(part);
+    });
+  });
+  return out.filter(function(v){return v.toLowerCase()!=="number"});
+}
+function stripPrefix(val,prefixes){
+  var changed=true,guard=0;
+  while(changed&&guard++<10){
+    changed=false;
+    for(var i=0;i<prefixes.length;i++){
+      var p=prefixes[i];if(!p)continue;
+      var variants=[p];
+      if(p.charAt(0)==="+")variants.push(p.slice(1));
+      else variants.push("+"+p);
+      for(var j=0;j<variants.length;j++){
+        var v=variants[j];
+        if(v&&val.length>v.length&&val.indexOf(v)===0){val=val.slice(v.length);changed=true;break}
+      }
+      if(changed)break;
+    }
+  }
+  return val;
+}
+function transform(raw,prefixes,suffix,addPrefix,opts){
+  var v=raw.trim();
+  if(opts.spaces)v=v.replace(/[\s\-().]/g,"");
+  v=stripPrefix(v,prefixes);
+  if(suffix&&v.length>suffix.length&&v.slice(-suffix.length)===suffix)v=v.slice(0,-suffix.length);
+  if(opts.digits)v=v.replace(/\D/g,"");
+  else if(opts.plus)v=v.replace(/\+/g,"");
+  if(addPrefix)v=addPrefix+v;
+  return v.trim();
+}
+
+/* ---------- persistence ---------- */
+function saveSession(){
+  try{localStorage.setItem(LS_SESSION,JSON.stringify({
+    remaining:remaining,copied:copied,seq:seq,uid:uid,
+    paste:$("pasteBox").value,prefix:$("prefixBox").value,
+    suffix:$("suffixBox").value,addPrefix:$("addPrefixBox").value
+  }))}catch(e){}
+}
+function loadLists(){try{return JSON.parse(localStorage.getItem(LS_LISTS)||"[]")}catch(e){return[]}}
+function storeLists(l){try{localStorage.setItem(LS_LISTS,JSON.stringify(l))}catch(e){}}
+
+/* ---------- render ---------- */
+function filtered(){
+  var q=$("searchBox").value.trim().toLowerCase();
+  if(!q)return remaining;
+  return remaining.filter(function(it){return it.val.toLowerCase().indexOf(q)>-1});
+}
+function rowHTML(it,i,done){
+  if(done){
+    return '<div class="row done"><span class="idx">'+(i+1)+'</span><span class="num">'+esc(it.val)+'</span>'+
+      '<button class="iconbtn" data-act="recopy" data-id="'+it.id+'" title="Dobara copy karo" aria-label="Copy again '+esc(it.val)+'">📋</button>'+
+      '<button class="iconbtn" data-act="restore" data-id="'+it.id+'" title="Remaining mein wapas bhejo" aria-label="Restore '+esc(it.val)+'">↩️</button>'+
+      '<button class="iconbtn del" data-act="delcop" data-id="'+it.id+'" title="Delete" aria-label="Delete '+esc(it.val)+'">🗑️</button></div>';
+  }
+  return '<div class="row"><span class="idx">'+(i+1)+'</span><span class="num">'+esc(it.val)+'</span>'+
+    '<button class="copybtn" data-act="copy" data-id="'+it.id+'" aria-label="Copy '+esc(it.val)+'">📋 Copy</button>'+
+    '<button class="iconbtn" data-act="edit" data-id="'+it.id+'" title="Edit" aria-label="Edit '+esc(it.val)+'">✏️</button>'+
+    '<button class="iconbtn del" data-act="del" data-id="'+it.id+'" title="Delete" aria-label="Delete '+esc(it.val)+'">🗑️</button></div>';
+}
+function render(){
+  var total=remaining.length+copied.length;
+  $("stTotal").textContent=total;
+  $("stRem").textContent=remaining.length;
+  $("stCop").textContent=copied.length;
+  $("remPill").textContent=remaining.length;
+  $("copPill").textContent=copied.length;
+  var pct=total?Math.round(copied.length/total*100):0;
+  $("progBar").style.width=pct+"%";
+  $("progWrap").setAttribute("aria-valuenow",pct);
+  $("undoBtn").disabled=!history.length;
+  $("resetBtn").disabled=!copied.length;
+  $("copyAllBtn").disabled=!remaining.length;
+
+  var list=filtered();
+  if(!remaining.length){
+    $("remRows").innerHTML='<div class="empty"><span class="big">'+(copied.length?"🎉":"📭")+'</span>'+
+      (copied.length?'<b>Saare numbers copy ho gaye!</b><br>Dobara chahiye hon to neeche “Reset — sab wapas lao” dabao.'
+                    :'<b>Abhi koi number nahi hai</b><br>Upar list paste karke “Process Karo” dabao, ya Sample numbers try karo.')+'</div>';
+  }else if(!list.length){
+    $("remRows").innerHTML='<div class="empty"><span class="big">🔍</span><b>Search se kuch nahi mila</b><br>Search box clear karke dobara dekho.</div>';
+  }else{
+    $("remRows").innerHTML=list.slice(0,showRem).map(function(it,i){return rowHTML(it,i,false)}).join("");
+  }
+  var more=$("moreBtn");
+  if(list.length>showRem){more.hidden=false;more.textContent="Aur numbers dikhao ("+(list.length-showRem)+" baaki hain)"}
+  else more.hidden=true;
+
+  if(!copied.length){
+    $("copRows").innerHTML='<div class="empty"><span class="big">✅</span><b>Abhi kuch copy nahi hua</b><br>Jo number copy karoge wo yahan aa jayega.</div>';
+  }else{
+    $("copRows").innerHTML=copied.slice(0,showCop).map(function(it,i){return rowHTML(it,i,true)}).join("");
+  }
+  var moreCop=$("moreCopBtn");
+  if(copied.length>showCop){moreCop.hidden=false;moreCop.textContent="Aur copied numbers dikhao ("+(copied.length-showCop)+" baaki hain)"}
+  else moreCop.hidden=true;
+  saveSession();
+}
+function renderSaved(){
+  var lists=loadLists(),box=$("savedList");
+  if(!lists.length){box.innerHTML='<p class="count-note">Abhi koi saved list nahi hai. Upar naam likh kar pehli list save karo.</p>';return}
+  box.innerHTML=lists.map(function(l,i){
+    var d=new Date(l.when);
+    return '<div class="savedrow"><span class="nm">'+esc(l.name)+
+      '<span class="meta">'+(l.remaining.length+l.copied.length)+' numbers · '+l.copied.length+' copied · '+d.toLocaleDateString()+' '+d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+'</span></span>'+
+      '<button class="btn teal sm" data-load="'+i+'" type="button">📂 Load</button>'+
+      '<button class="iconbtn del" data-delsaved="'+i+'" title="Saved list delete karo" aria-label="Delete saved list '+esc(l.name)+'">🗑️</button></div>';
+  }).join("");
+}
+
+/* ---------- actions ---------- */
+function process(){
+  var raw=parseRaw($("pasteBox").value);
+  if(!raw.length){toast("⚠️ Pehle numbers paste karo, phir Process dabao");$("pasteBox").focus();return}
+  var prefixes=$("prefixBox").value.split(",").map(function(s){return s.trim()}).filter(Boolean)
+    .sort(function(a,b){return b.length-a.length});
+  var opts={spaces:$("optSpaces").checked,plus:$("optPlus").checked,digits:$("optDigits").checked};
+  var suffix=$("suffixBox").value.trim(), addPrefix=$("addPrefixBox").value.trim();
+  var seen={},out=[],dropped=0,dupes=0;
+  raw.forEach(function(r){
+    var v=transform(r,prefixes,suffix,addPrefix,opts);
+    if(!v){dropped++;return}
+    if($("optDedupe").checked){
+      if(seen[v]){dupes++;return}
+      seen[v]=1;
+    }
+    out.push({id:++uid,val:v,seq:seq++});
+  });
+  remaining=out;copied=[];history=[];showRem=PAGE;showCop=PAGE;$("searchBox").value="";
+  render();
+  var msg="✅ "+out.length+" numbers tayyar hain"+(prefixes.length?" — prefix ("+prefixes.join(", ")+") hata diya":"");
+  if(dupes)msg+=" · "+dupes+" duplicates hataye";
+  if(dropped)msg+=" · "+dropped+" khaali chhode";
+  toast(msg);
+  $("actionBar").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function findIdx(arr,id){for(var i=0;i<arr.length;i++)if(arr[i].id===id)return i;return -1}
+function copyItem(id){
+  var i=findIdx(remaining,id);if(i<0)return;
+  var it=remaining[i];
+  copyText(it.val).then(function(ok){
+    remaining.splice(i,1);copied.unshift(it);
+    history.push({item:it,index:i});
+    render();
+    toast(ok?("📋 Copy ho gaya: "+it.val+" · "+remaining.length+" baaki"):("⚠️ Copy nahi ho saka — number: "+it.val));
+  });
+}
+function restoreItem(id){
+  var i=findIdx(copied,id);if(i<0)return;
+  var it=copied.splice(i,1)[0];
+  remaining.push(it);
+  remaining.sort(function(a,b){return a.seq-b.seq});
+  history=history.filter(function(h){return h.item.id!==id});
+  render();toast("↩️ Wapas Remaining mein: "+it.val);
+}
+
+/* ---------- events ---------- */
+$("processBtn").addEventListener("click",process);
+document.addEventListener("keydown",function(e){
+  if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();process()}
+});
+$("pasteBox").addEventListener("input",function(){
+  var n=parseRaw(this.value).length;
+  $("pasteCount").textContent=n+" numbers detect hue";
+  saveSession();
+});
+["prefixBox","suffixBox","addPrefixBox"].forEach(function(id){
+  $(id).addEventListener("input",function(){syncChips();saveSession()});
+});
+
+/* prefix chips */
+var CHIPS=["+92","0092","0","+91","+880","+971","+44","+1","+61","+86"];
+$("prefixChips").innerHTML=CHIPS.map(function(c){
+  return '<button type="button" class="chip" data-chip="'+c+'">'+c+'</button>';
+}).join("");
+function currentPrefixes(){return $("prefixBox").value.split(",").map(function(s){return s.trim()}).filter(Boolean)}
+function syncChips(){
+  var cur=currentPrefixes();
+  Array.prototype.forEach.call(document.querySelectorAll("[data-chip]"),function(b){
+    b.classList.toggle("on",cur.indexOf(b.getAttribute("data-chip"))>-1);
+  });
+}
+$("prefixChips").addEventListener("click",function(e){
+  var b=e.target.closest("[data-chip]");if(!b)return;
+  var c=b.getAttribute("data-chip"),cur=currentPrefixes(),i=cur.indexOf(c);
+  if(i>-1)cur.splice(i,1);else cur.push(c);
+  $("prefixBox").value=cur.join(", ");
+  syncChips();saveSession();
+});
+
+$("sampleBtn").addEventListener("click",function(){
+  $("pasteBox").value=["+923001234567","00923211234567","03331234567","+92 345 1234567","0300-9876543","+923219876543","03451234567","00923005551234"].join("\n");
+  if(!$("prefixBox").value.trim())$("prefixBox").value="+92, 0092, 0";
+  $("pasteBox").dispatchEvent(new Event("input"));syncChips();
+  toast("🧪 Sample numbers aa gaye — ab Process dabao");
+});
+$("clearPasteBtn").addEventListener("click",function(){
+  $("pasteBox").value="";$("pasteBox").dispatchEvent(new Event("input"));$("pasteBox").focus();
+});
+$("importBtn").addEventListener("click",function(){$("fileInput").click()});
+$("fileInput").addEventListener("change",function(){
+  var f=this.files[0];this.value="";if(!f)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var text=String(reader.result||"");
+    if(/\.csv$/i.test(f.name)){
+      text=text.split(/\r?\n/).map(function(line){return line.split(",")[0].replace(/^"|"$/g,"")}).join("\n");
+    }
+    $("pasteBox").value=text;
+    $("pasteBox").dispatchEvent(new Event("input"));
+    toast("📁 File import ho gayi: "+parseRaw(text).length+" numbers — ab Process dabao");
+  };
+  reader.onerror=function(){toast("⚠️ File parhi nahi ja saki")};
+  reader.readAsText(f);
+});
+
+/* row actions (delegated) */
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-act]");if(!b)return;
+  var act=b.getAttribute("data-act"),id=+b.getAttribute("data-id");
+  if(act==="copy")copyItem(id);
+  else if(act==="restore")restoreItem(id);
+  else if(act==="recopy"){
+    var i=findIdx(copied,id);if(i>-1)copyText(copied[i].val).then(function(ok){toast(ok?("📋 Dobara copy: "+copied[i].val):"⚠️ Copy nahi ho saka")});
+  }
+  else if(act==="del"){
+    var j=findIdx(remaining,id);if(j>-1){var v=remaining.splice(j,1)[0].val;render();toast("🗑️ Delete ho gaya: "+v)}
+  }
+  else if(act==="delcop"){
+    var k=findIdx(copied,id);if(k>-1){var v2=copied.splice(k,1)[0].val;render();toast("🗑️ Delete ho gaya: "+v2)}
+  }
+  else if(act==="edit"){
+    var m=findIdx(remaining,id);if(m<0)return;
+    var row=b.closest(".row"),numEl=row.querySelector(".num");
+    var input=document.createElement("input");
+    input.type="text";input.className="edit";input.value=remaining[m].val;input.setAttribute("aria-label","Edit number");
+    numEl.replaceWith(input);input.focus();input.select();
+    var done=false;
+    function finish(save){
+      if(done)return;done=true;
+      if(save&&input.value.trim()){remaining[m].val=input.value.trim();toast("✏️ Number update ho gaya: "+remaining[m].val)}
+      render();
+    }
+    input.addEventListener("keydown",function(ev){
+      if(ev.key==="Enter")finish(true);
+      else if(ev.key==="Escape")finish(false);
+    });
+    input.addEventListener("blur",function(){finish(true)});
+  }
+});
+
+$("copyAllBtn").addEventListener("click",function(){
+  if(!remaining.length)return;
+  var text=remaining.map(function(it){return it.val}).join("\n");
+  copyText(text).then(function(ok){
+    if(!ok){toast("⚠️ Copy nahi ho saka — TXT download kar lo");return}
+    if($("copyAllMove").checked){
+      copied=remaining.slice().reverse().concat(copied);
+      history=history.concat(remaining.map(function(it,i){return{item:it,index:i}}));
+      remaining=[];render();
+      toast("📋 Saare numbers copy ho kar Copied mein chale gaye");
+    }else{
+      toast("📋 "+remaining.length+" numbers ek saath copy ho gaye");
+    }
+  });
+});
+$("copyCopiedBtn").addEventListener("click",function(){
+  if(!copied.length){toast("⚠️ Copied list khaali hai");return}
+  copyText(copied.map(function(it){return it.val}).join("\n")).then(function(ok){
+    toast(ok?("📋 Copied wale "+copied.length+" numbers copy ho gaye"):"⚠️ Copy nahi ho saka");
+  });
+});
+$("resetBtn").addEventListener("click",function(){
+  if(!copied.length)return;
+  remaining=remaining.concat(copied).sort(function(a,b){return a.seq-b.seq});
+  copied=[];history=[];showRem=PAGE;render();
+  toast("↩️ Reset ho gaya — saare "+remaining.length+" numbers wapas aa gaye");
+});
+$("undoBtn").addEventListener("click",function(){
+  var h=history.pop();if(!h)return;
+  var i=findIdx(copied,h.item.id);if(i>-1)copied.splice(i,1);
+  remaining.splice(Math.min(h.index,remaining.length),0,h.item);
+  render();toast("↶ Undo: "+h.item.val+" wapas Remaining mein");
+});
+$("clearAllBtn").addEventListener("click",function(){
+  if(!remaining.length&&!copied.length){toast("List pehle hi khaali hai");return}
+  remaining=[];copied=[];history=[];render();
+  toast("🗑️ Poori list clear ho gayi");
+});
+$("sortBtn").addEventListener("click",function(){
+  remaining.sort(function(a,b){return a.val.localeCompare(b.val,undefined,{numeric:true})});
+  render();toast("↕️ Sort ho gaya (chhota se bara)");
+});
+$("reverseBtn").addEventListener("click",function(){remaining.reverse();render();toast("🔃 Order ulta ho gaya")});
+$("shuffleBtn").addEventListener("click",function(){
+  for(var i=remaining.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=remaining[i];remaining[i]=remaining[j];remaining[j]=t}
+  render();toast("🔀 Shuffle ho gaya — random order");
+});
+$("dedupeBtn").addEventListener("click",function(){
+  var seen={},before=remaining.length;
+  remaining=remaining.filter(function(it){if(seen[it.val])return false;seen[it.val]=1;return true});
+  render();toast(before===remaining.length?"👯 Koi duplicate nahi mila":("👯 "+(before-remaining.length)+" duplicates hata diye"));
+});
+$("searchBox").addEventListener("input",function(){showRem=PAGE;render()});
+$("moreBtn").addEventListener("click",function(){showRem+=PAGE;render()});
+$("moreCopBtn").addEventListener("click",function(){showCop+=PAGE;render()});
+
+$("dlRemTxt").addEventListener("click",function(){
+  if(!remaining.length){toast("⚠️ Remaining list khaali hai");return}
+  download("remaining-numbers.txt",remaining.map(function(it){return it.val}).join("\n")+"\n");toast("⬇️ TXT download ho gayi");
+});
+$("dlRemCsv").addEventListener("click",function(){
+  if(!remaining.length){toast("⚠️ Remaining list khaali hai");return}
+  download("remaining-numbers.csv",toCSV(remaining),"text/csv;charset=utf-8");toast("⬇️ CSV download ho gayi");
+});
+$("dlCopTxt").addEventListener("click",function(){
+  if(!copied.length){toast("⚠️ Copied list khaali hai");return}
+  download("copied-numbers.txt",copied.map(function(it){return it.val}).join("\n")+"\n");toast("⬇️ TXT download ho gayi");
+});
+$("dlCopCsv").addEventListener("click",function(){
+  if(!copied.length){toast("⚠️ Copied list khaali hai");return}
+  download("copied-numbers.csv",toCSV(copied),"text/csv;charset=utf-8");toast("⬇️ CSV download ho gayi");
+});
+
+/* saved lists */
+$("saveBtn").addEventListener("click",function(){
+  if(!remaining.length&&!copied.length){toast("⚠️ Pehle numbers process karo, phir save karo");return}
+  var name=$("saveName").value.trim()||("List — "+new Date().toLocaleDateString());
+  var lists=loadLists();
+  lists.unshift({name:name,when:Date.now(),remaining:remaining,copied:copied,seq:seq,uid:uid});
+  storeLists(lists);renderSaved();
+  $("saveName").value="";
+  toast("💾 Save ho gayi: "+name);
+});
+$("savedList").addEventListener("click",function(e){
+  var load=e.target.closest("[data-load]"),del=e.target.closest("[data-delsaved]");
+  var lists=loadLists();
+  if(load){
+    var l=lists[+load.getAttribute("data-load")];if(!l)return;
+    remaining=l.remaining||[];copied=l.copied||[];seq=l.seq||remaining.length;uid=l.uid||remaining.length;
+    history=[];showRem=PAGE;showCop=PAGE;$("searchBox").value="";
+    render();toast("📂 Load ho gayi: "+l.name+" ("+(remaining.length+copied.length)+" numbers)");
+    $("actionBar").scrollIntoView({behavior:"smooth",block:"nearest"});
+  }else if(del){
+    var gone=lists.splice(+del.getAttribute("data-delsaved"),1)[0];
+    storeLists(lists);renderSaved();
+    toast("🗑️ Saved list delete ho gayi: "+(gone?gone.name:""));
+  }
+});
+$("wipeBtn").addEventListener("click",function(){
+  try{localStorage.removeItem(LS_SESSION);localStorage.removeItem(LS_LISTS)}catch(e){}
+  remaining=[];copied=[];history=[];$("pasteBox").value="";$("prefixBox").value="";
+  $("pasteBox").dispatchEvent(new Event("input"));syncChips();render();renderSaved();
+  toast("🗑️ Sab data delete ho gaya");
+});
+
+/* ---------- restore session ---------- */
+(function init(){
+  try{
+    var s=JSON.parse(localStorage.getItem(LS_SESSION)||"null");
+    if(s){
+      remaining=s.remaining||[];copied=s.copied||[];seq=s.seq||0;uid=s.uid||0;
+      $("pasteBox").value=s.paste||"";$("prefixBox").value=s.prefix||"";
+      $("suffixBox").value=s.suffix||"";$("addPrefixBox").value=s.addPrefix||"";
+    }
+  }catch(e){}
+  $("pasteBox").dispatchEvent(new Event("input"));
+  syncChips();render();renderSaved();
+  if(remaining.length||copied.length)toast("👋 Tumhari pichli list wapas aa gayi — "+remaining.length+" remaining, "+copied.length+" copied");
+})();
+})();
+</script>
+</body>
+</html>
